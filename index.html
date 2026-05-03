@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو لوسيل الكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: #fff9f4; color: #4a342e; }
+
+        header {
+            background: rgba(74, 52, 46, 0.95); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        header nav ul { list-style: none; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+        header nav ul li { margin: 5px 15px; }
+        header nav ul li a { color: #f7ca44; text-decoration: none; font-weight: bold; }
+        .cart-nav { background: #f7ca44; color: #4a342e !important; padding: 5px 15px; border-radius: 20px; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background-color: #4a342e; 
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0; 
+            width: 100%;
+            height: 100%;
+            /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+            /* مكان وضع رابط صورة الخلفية المعدلة (المائية) */
+            background-image: url('images/1.jpg'); 
+            /* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+            background-size: cover;
+            background-position: center;
+            clip-path: none;
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px; 
+        }
+
+        /* إخفاء النصوص القديمة والجديدة الأخرى (h1 والفقرات العادية و p.lusail-slogan) */
+        .hero-text h1, .hero-text p { display: none; }
+
+        /* تنسيق الزر الجديد ليكون في الأسفل ومتوسطاً */
+        .hero .btn-hero-container {
+            position: absolute;
+            bottom: 50px; /* المسافة من الأسفل */
+            left: 50%;
+            transform: translateX(-50%); /* للتوسط الدقيق */
+            z-index: 3;
+        }
+
+        .btn-hero { 
+            background: #f7ca44; 
+            color: #4a342e; 
+            padding: 15px 50px; 
+            border-radius: 35px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: 0.3s; 
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            white-space: nowrap; /* لمنع انقسام النص على السطر */
+        }
+        .btn-hero:hover {
+            background: #fff;
+            color: #e67e22;
+            transform: scale(1.05);
+        }
+
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 2.2rem; border-bottom: 3px solid #f7ca44; display: inline-block; }
+        .sub-category-title { text-align: right; margin: 20px 0; font-size: 1.4rem; color: #e67e22; border-right: 4px solid #f7ca44; padding-right: 10px; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .item { background: white; padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .item img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; }
+        .price { color: #e67e22; font-weight: bold; font-size: 1.3rem; display: block; margin: 10px 0; }
+        
+        .btn-main { background: #4a342e; color: white; border: none; padding: 12px; border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%; }
+        .btn-qty { background: #f7ca44; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+        .quantity-controls { display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .view-more-btn { background: #e67e22; color: white; border: none; padding: 10px 30px; border-radius: 25px; cursor: pointer; display: none; margin: 20px auto; }
+        .hidden-item { display: none; }
+
+        .cart-wrapper { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 900px; margin: 20px auto; }
+        .cart-table { width: 100%; border-collapse: collapse; text-align: center; }
+        .cart-table th { background: #f8f9fa; padding: 15px; border-bottom: 2px solid #f7ca44; }
+        .cart-table td { padding: 15px; border-bottom: 1px solid #eee; }
+
+        .contact-box { text-align: center; padding: 40px 20px; background: #fff; border-radius: 20px; margin-top: 40px; }
+        .social-icons { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+        .social-icons a { font-size: 2rem; color: #fff; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; transition: 0.3s; }
+        .whatsapp { background: #25D366; }
+        .instagram { background: #E4405F; }
+        .phone-btn { background: #4a342e; }
+        .social-icons a:hover { transform: scale(1.1); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; height: auto; padding-top: 100px; position: relative; }
+            .hero-image { position: relative; width: 100%; height: 300px; clip-path: none; }
+            .hero-text { width: 100%; padding: 40px 20px; gap: 15px; }
+            .hero .btn-hero-container { position: relative; bottom: auto; left: auto; transform: none; margin-top: 20px; margin-bottom: 20px; }
+            .btn-hero { padding: 12px 30px; font-size: 1rem; width: auto; }
+        }
+        footer { text-align: center; padding: 30px; background: #4a342e; color: white; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#sweets-section">الحلويات</a></li>
+                <li><a href="#bakery-section">المخبوزات</a></li>
+                <li><a href="#drinks-section">المشروبات</a></li>
+                <li><a href="#cart-section" class="cart-nav"><i class="fas fa-shopping-cart"></i> السلة (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#contact-section">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <div class="hero-image"></div>
+        <div class="hero-text">
+            <!-- النصوص (ستبقى مخفية عبر CSS) -->
+            <h1>لوسيل</h1>
+            <p>مذاق الفخامة في كل قطعة</p>
+        </div>
+        
+        <!-- حاوية الزر الجديدة المنقولة للأسفل ومتوسطة -->
+        <div class="btn-hero-container">
+            <a href="#sweets-section" class="btn-hero">تصفح المنيو</a>
+        </div>
+    </div>
+
+    <!-- الحلويات -->
+    <section id="sweets-section">
+        <div style="text-align:center;"><h2 class="section-title">قسم الحلويات</h2></div>
+        <h3 class="sub-category-title">حلويات غربية وفرنسية</h3>
+        <div class="menu-grid" id="grid-sweets-french"></div>
+        <div style="text-align:center;"><button class="view-more-btn" id="btn-sweets-french" onclick="toggleSub('sweets-french')">عرض المزيد</button></div>
+    </section>
+
+    <!-- المخبوزات -->
+    <section id="bakery-section" style="background-color: #fdf2e9;">
+        <div style="text-align:center;"><h2 class="section-title">قسم المخبوزات</h2></div>
+        <div class="menu-grid" id="grid-bakery"></div>
+        <div style="text-align:center;"><button class="view-more-btn" id="btn-bakery" onclick="toggleSub('bakery')">عرض المزيد</button></div>
+    </section>
+
+    <!-- المشروبات -->
+    <section id="drinks-section">
+        <div style="text-align:center;"><h2 class="section-title">قسم المشروبات</h2></div>
+        <h3 class="sub-category-title">مشروبات ساخنة</h3>
+        <div class="menu-grid" id="grid-drinks-hot"></div>
+        <div style="text-align:center;"><button class="view-more-btn" id="btn-drinks-hot" onclick="toggleSub('drinks-hot')">عرض المزيد</button></div>
+
+        <h3 class="sub-category-title">مشروبات باردة</h3>
+        <div class="menu-grid" id="grid-drinks-cold"></div>
+        <div style="text-align:center;"><button class="view-more-btn" id="btn-drinks-cold" onclick="toggleSub('drinks-cold')">عرض المزيد</button></div>
+
+        <h3 class="sub-category-title">مشروبات غازية</h3>
+        <div class="menu-grid" id="grid-drinks-soda"></div>
+        <div style="text-align:center;"><button class="view-more-btn" id="btn-drinks-soda" onclick="toggleSub('drinks-soda')">عرض المزيد</button></div>
+    </section>
+
+    <!-- السلة -->
+    <section id="cart-section">
+        <div class="cart-wrapper">
+            <h2 style="text-align:center; margin-bottom:20px"><i class="fas fa-receipt"></i> ملخص الطلب</h2>
+            <table class="cart-table">
+                <thead><tr><th>الصنف</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th></tr></thead>
+                <tbody id="cart-body"></tbody>
+                <tfoot>
+                    <tr style="font-weight:bold; background:#fff9f4;"><td colspan="3">الإجمالي النهائـي:</td><td><span id="total-price">0</span> شيكل</td></tr>
+                </tfoot>
+            </table>
+            <div style="text-align:center; margin-top:30px">
+                <button class="btn-main" onclick="sendWhatsApp()" style="background:#27ae60; width:auto; padding:15px 60px;">إرسال الطلب عبر واتساب</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- خيارات الاتصال -->
+    <section id="contact-section">
+        <div class="contact-box">
+            <h2 class="section-title">تواصل معنا</h2>
+            <p>نحن نسعد دائماً بخدمتكم</p>
+            <div class="social-icons">
+                <a href="https://wa.me/966500000000" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="tel:0500000000" class="phone-btn"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 لوسيل - جميع الحقوق محفوظة</p></footer>
+
+    <script>
+        const allData = {
+            'sweets-french': [
+                {name:"براونيز", price:25, img:"images/WesternAnd FrenchDesserts/1.jpg"}, {name:" مانجوم تشوكلت ", price:25, img:"images/WesternAnd FrenchDesserts/2.jpg"},
+                {name:"دي أور", price:27, img:"images/WesternAnd FrenchDesserts/3.jpg"}, 
+                {name:" تشيز كيك ", price:18, img:"images/WesternAnd FrenchDesserts/4.jpg"},{name:"تشيز تشوكلت لوسيل", price:30, img:"images/WesternAnd FrenchDesserts/7.jpg"},
+                {name:" كنافة نوتيلا ", price:20, img:"images/WesternAnd FrenchDesserts/6.jpg"},
+                {name:" كيك لوسيل ", price:20, img:"images/WesternAnd FrenchDesserts/9.jpg"},
+            ],
+            'drinks-hot': [
+                {name:" D اسبرسو ", price:18, img:"images/HotDrinks/1.jpg"}, {name:" S اسبرسو ", price:14, img:"images/HotDrinks/2.jpg"},
+                {name:" أمريكانو ", price:15, img:"images/HotDrinks/3.jpg"}, {name:" كورتادو ", price:15, img:"images/HotDrinks/4.jpg"},
+                {name:" أفيكاتو ", price:15, img:"images/HotDrinks/5.jpg"}, {name:" نس كافيه ", price:14, img:"images/HotDrinks/6.jpg"},
+                {name:" شاي ", price:7, img:"images/HotDrinks/7.jpg"}, {name:" كافي لاتيه ", price:18, img:"images/HotDrinks/8.jpg"},
+                {name:" كابتشينو ", price:17, img:"images/HotDrinks/9.jpg"}, {name:" كارميل مكانو ", price:20, img:"images/HotDrinks/10.jpg"},
+                {name:" وايت موكا ", price:20, img:"images/HotDrinks/11.jpg"}, {name:" كفي موكا ", price:20, img:"images/HotDrinks/12.jpg"},
+                {name:" كفي نوتيلا ", price:22, img:"images/HotDrinks/13.jpg"}, {name:" بستاشيو كافي ", price:25, img:"images/HotDrinks/14.jpg"},
+            ],
+            'drinks-cold': [
+                {name:" إيس موكا ", price:23, img:"images/ColdDrinks/1.jpg"}, {name:" إيس وايت موكا ", price:22, img:"images/ColdDrinks/2.jpg"},
+                {name:" إيس أمريكانو ", price:15, img:"images/ColdDrinks/3.jpg"}, {name:" إيس لاتيه ", price:20, img:"images/ColdDrinks/4.jpg"},
+                {name:" إيس إسبنش لاتيه ", price:25, img:"images/ColdDrinks/5.jpg"} , {name:" إيس دارك موكا ", price:25, img:"images/ColdDrinks/6.jpg"},
+                {name:" إيس إسبنش لاتيه كراميل ", price:28, img:"images/ColdDrinks/7.jpg"}, 
+              
+                {name:" بلاك بيري ", price:25, img:"images/ColdDrinks/11.jpg"}, {name:" فراوله ", price:25, img:"images/ColdDrinks/12.jpg"},
+                {name:" إسموزي فراوله ", price:25, img:"images/ColdDrinks/14.jpg"},
+                {name:" إسموزي مانجا ", price:22, img:"images/ColdDrinks/15.jpg"}, {name:" إسموزي فلورا ", price:25, img:"images/ColdDrinks/16.jpg"},
+                {name:" إسموزي ليمون ونعنع ", price:20, img:"images/ColdDrinks/17.jpg"},{name:" ميلك شيك نوتيلا ", price:25, img:"images/ColdDrinks/18.jpg"},
+                {name:" ميلك شيك بلوبري ", price:25, img:"images/ColdDrinks/19.jpg"}, {name:" ميلك شيك أوريو ", price:25, img:"images/ColdDrinks/20.jpg"},
+                {name:" ميلك شيك بستاشيو ", price:25, img:"images/ColdDrinks/21.jpg"}, {name:" ميلك شيك لوتس ", price:25, img:"images/ColdDrinks/22.jpg"},
+                {name:" ميلك شيك كراميل ", price:25, img:"images/ColdDrinks/23.jpg"}, {name:" ميلك شيك فراولة ", price:20, img:"images/ColdDrinks/24.jpg"},
+            ],
+            'drinks-soda': [
+                {name:"كولا", price:8, img:"images/SoftDrinks/1.jpg"}, {name:"XL", price:13, img:"images/SoftDrinks/2.jpg"},
+                 {name:"BLU", price:13, img:"images/SoftDrinks/3.jpg"},  {name:"مياه صغيرة", price:5, img:"images/SoftDrinks/4.jpg"}
+               
+            ],
+            'bakery': [
+                {name:" كريب نوتيلا ", price:25, img:"images/BakedGoods/1.jpg"}, {name:" كريب مكس ", price:30, img:"images/BakedGoods/2.jpg"},
+                {name:"لقيمات نوتيلا", price:25, img:"images/BakedGoods/3.jpg"}, {name:" لقيمات مكس ", price:30, img:"images/BakedGoods/4.jpg"},
+                {name:"وافل نوتيلا", price:25, img:"images/BakedGoods/5.jpg"}, {name:"وافل عسل بالمكسرات", price:30, img:"images/BakedGoods/6.jpg"},
+                {name:"وافل مكس ", price:30, img:"images/BakedGoods/7.jpg"},
+            ]
+        };
+
+        let cart = [];
+
+        function renderSub(id) {
+            const list = allData[id];
+            const grid = document.getElementById('grid-' + id);
+            const btn = document.getElementById('btn-' + id);
+            if(!grid) return;
+            grid.innerHTML = '';
+            list.forEach((item, index) => {
+                const hiddenClass = index >= 4 ? 'hidden-item' : '';
+                const cleanId = item.name.trim().replace(/\s+/g, '-');
+                grid.innerHTML += `
+                    <div class="item ${hiddenClass} item-${id}">
+                        <img src="${item.img}" alt="${item.name}">
+                        <h3>${item.name}</h3>
+                        <span class="price">${item.price} شيكل</span>
+                        <div id="controls-${cleanId}"><button class="btn-main" onclick="addToCart('${item.name}', ${item.price})">إضافة للسلة</button></div>
+                    </div>`;
+            });
+            if (list.length > 4) btn.style.display = 'block';
+        }
+
+        function toggleSub(id) {
+            const grid = document.getElementById('grid-' + id);
+            const btn = document.getElementById('btn-' + id);
+            const items = grid.querySelectorAll('.hidden-item');
+            const isExp = btn.innerText === 'عرض أقل';
+            items.forEach(el => el.style.display = isExp ? 'none' : 'block');
+            btn.innerText = isExp ? 'عرض المزيد' : 'عرض أقل';
+        }
+
+        function addToCart(name, price) {
+            const found = cart.find(i => i.name === name);
+            if(found) found.qty++; else cart.push({name, price, qty: 1});
+            updateItemUI(name, price); updateCart();
+        }
+
+        function changeQty(name, delta, price) {
+            const idx = cart.findIndex(i => i.name === name);
+            if (idx > -1) {
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            updateItemUI(name, price); updateCart();
+        }
+
+        function updateItemUI(name, price) {
+            const cleanId = name.trim().replace(/\s+/g, '-');
+            const div = document.getElementById(`controls-${cleanId}`);
+            if(!div) return;
+            const item = cart.find(i => i.name === name);
+            div.innerHTML = item ? `<div class="quantity-controls">
+                <button class="btn-qty" onclick="changeQty('${name}', -1, ${price})">-</button>
+                <span>${item.qty}</span>
+                <button class="btn-qty" onclick="changeQty('${name}', 1, ${price})">+</button>
+            </div>` : `<button class="btn-main" onclick="addToCart('${name}', ${price})">إضافة للسلة</button>`;
+        }
+
+        function updateCart() {
+            const body = document.getElementById('cart-body');
+            let total = 0, count = 0;
+            body.innerHTML = '';
+            cart.forEach(i => {
+                total += (i.price * i.qty); count += i.qty;
+                body.innerHTML += `<tr><td>${i.name}</td><td>${i.price} ₪</td><td>${i.qty}</td><td>${i.price * i.qty} ₪</td></tr>`;
+            });
+            document.getElementById('total-price').innerText = total;
+            document.getElementById('cart-count').innerText = count;
+        }
+
+        function sendWhatsApp() {
+            if(cart.length === 0) return alert("السلة فارغة");
+            let msg = "طلب جديد من لوسيل:%0A";
+            cart.forEach(i => msg += `• ${i.name} (${i.qty})%0A`);
+            msg += `الإجمالي: ${document.getElementById('total-price').innerText} شيكل`;
+            window.open(`https://wa.me/966500000000?text=${msg}`);
+        }
+
+        Object.keys(allData).forEach(key => renderSub(key));
+    </script>
+</body>
+</html>
